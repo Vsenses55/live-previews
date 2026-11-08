@@ -17,6 +17,7 @@ projects/fountaincourt.js  Fountain Court interactive splash pad (3D)
 projects/momochanparticles.js  Momochan cat particle study
 projects/sherri.js     Sherri Show responsive website
 projects/lfb.js        Lead From Behind responsive website
+projects/socialamp.js  SocialAmp water reflection concept (WebGL)
 index.html         test page listing every project
 ```
 
