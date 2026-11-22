@@ -18,6 +18,7 @@ projects/momochanparticles.js  Momochan cat particle study
 projects/sherri.js     Sherri Show responsive website
 projects/lfb.js        Lead From Behind responsive website
 projects/socialamp.js  SocialAmp water reflection concept (WebGL)
+projects/gabby.js      Gabby's Dollhouse responsive homepage
 index.html         test page listing every project
 ```
 
