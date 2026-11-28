@@ -19,6 +19,7 @@ projects/sherri.js     Sherri Show responsive website
 projects/lfb.js        Lead From Behind responsive website
 projects/socialamp.js  SocialAmp water reflection concept (WebGL)
 projects/gabby.js      Gabby's Dollhouse responsive homepage
+projects/nysfgates.js  NYSF Gates storybook 3D model
 index.html         test page listing every project
 ```
 
