@@ -21,6 +21,7 @@ projects/socialamp.js  SocialAmp water reflection concept (WebGL)
 projects/gabby.js      Gabby's Dollhouse responsive homepage
 projects/nysfgates.js  NYSF Gates storybook 3D model
 projects/wowbottles.js WOW Skin Science bottle reveal concept
+projects/finadyne.js   Finadyne logo animation (SVG + GSAP)
 index.html         test page listing every project
 ```
 
