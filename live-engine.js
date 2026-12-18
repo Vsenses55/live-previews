@@ -40,7 +40,11 @@
     '#lv-popup h2,#lv-popup h3,#lv-popup p,#lv-popup dl,#lv-popup dd,#lv-popup dt{margin:0;letter-spacing:normal;text-transform:none}',
     '#lv-popup button{text-transform:none;letter-spacing:normal;line-height:normal;margin:0;font:inherit;color:inherit}',
     '#lv-popup a{text-decoration:none}',
-    '#lv-popup :focus-visible{outline:2px solid var(--lv-accent);outline-offset:2px}',
+    /* Focus: no outlines from mouse or touch (including the host site's own :focus styles and the
+       iframe); a neutral dark ring only while someone is moving through the popup with the keyboard. */
+    '#lv-popup *:focus,#lv-popup *:focus-visible,#lv-popup iframe{outline:none!important;box-shadow:none}',
+    '#lv-popup .lv-ib:focus-visible,#lv-popup .lv-open:focus-visible,#lv-popup .lv-x:focus-visible{box-shadow:none}',
+    '#lv-popup.is-kbd .lv-x:focus-visible,#lv-popup.is-kbd .lv-ib:focus-visible,#lv-popup.is-kbd .lv-open:focus-visible,#lv-popup.is-kbd a:focus-visible,#lv-popup.is-kbd button:focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px}',
     '#lv-popup{--scrim:rgb(0 0 0 / .55);--sheet:#f6f6f4;--ink:#1d1d1b;--muted:#66665f;--line:#e3e3df;--dock:#1d1d1b;--chip:#ebebe7;--ease:cubic-bezier(.2,.8,.2,1);--ease-open:cubic-bezier(.25,.46,.2,1);--ease-close:cubic-bezier(.5,0,.3,1);',
     '--lv-font:Merriweather,Georgia,"Times New Roman",serif;--lv-ui:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;--lv-accent:#1d1d1b;--lv-on-accent:#fff;--lv-stage:#111;--lv-screen:#fff;--lv-stage-ink:rgb(255 255 255 / .75);--lv-bar-h:65px;',
     'position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;justify-content:flex-end;visibility:hidden}',
@@ -363,7 +367,7 @@
     function start() {
       if (started) return; started = true;
       root.classList.add('is-opening');
-      requestAnimationFrame(function () { root.classList.add('is-open'); q('.lv-x').focus({ preventScroll: true }); });
+      requestAnimationFrame(function () { root.classList.add('is-open'); q('.lv-x').focus({ preventScroll: true, focusVisible: false }); });
       setTimeout(function () { root.classList.remove('is-opening'); }, 720);
     }
     function ready() { root.classList.add('is-ready'); start(); }
@@ -424,6 +428,10 @@
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   });
+
+  /* Keyboard mode: the focus ring shows only after Tab (or arrow/space/enter) is used, and goes away on the next click. */
+  document.addEventListener('keydown', function (e) { if (root && /^(Tab|Arrow|Enter| )/.test(e.key)) root.classList.add('is-kbd'); }, true);
+  document.addEventListener('pointerdown', function () { if (root) root.classList.remove('is-kbd'); }, true);
 
   /* Warm up: fetch the project file on hover, focus or touch so the first open can start right away. */
   function warm(e) {

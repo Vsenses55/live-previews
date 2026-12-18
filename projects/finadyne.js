@@ -1,4 +1,4 @@
-/* Finadyne — logo animation built in code (SVG + JavaScript). Opened by #live-finadyne.
+/* Finadyne — two logo animation options built in code (SVG + JavaScript). Opened by #live-finadyne.
    Responsive page that centers the logo, so it simply fills the canvas.
    The popup loads the page after its slide-in, so the animation plays in view.
    Colors come from the page's own CSS (--bg, --ink). Fonts follow the site.
@@ -12,15 +12,15 @@ LivePopup.register('finadyne', {
   stage: '#fbf7ef',       /* page background, shows behind the canvas while it loads */
 
   eyebrow: 'Logo animation',
-  heading: 'The Finadyne mark, animated in code',
+  heading: 'Finadyne logo options, animated in code',
   intro: [
-    'An animated reveal of the Finadyne logo, built entirely in code with SVG and JavaScript (GSAP) rather than exported from a video tool, so it stays sharp at any size and loads instantly.',
-    'Press Replay to watch it again.'
+    'Two animated logo options for Finadyne, built entirely in code with SVG and JavaScript (GSAP) rather than exported from a video tool, so they stay sharp at any size and load instantly: a mark build and a write-on.',
+    'Scroll inside the preview or use the dots to switch options, and press Replay to watch one again.'
   ],
   meta: [
     ['Client', 'Finadyne'],
     ['Role', 'Logo animation, front-end'],
-    ['Type', 'Animated logo']
+    ['Type', 'Animated logo options']
   ],
   tags: ['SVG', 'GSAP', 'JavaScript', 'GitHub Pages']
 });
