@@ -15,7 +15,7 @@ LivePopup.register('fountaincourt', {
   heading: 'Interactive Light Explorations',
   intro: [
     'A series of interactive light pieces built in Three.js, each exploring a different way light can be shaped, choreographed and played with in the browser: water, LED arches, projection mapping and drifting lanterns.',
-    'The preview opens on Fountains. Use the series menu at the top of the preview to move between the four pieces, and the full-screen button for the best view.'
+    'The preview opens on Fountains. Use the series menu at the top of the preview to move between the four pieces.'
   ],
   body:
     '<h4>The series</h4>' +

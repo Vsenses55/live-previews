@@ -5,7 +5,7 @@ A full-screen popup on visualsenses.design that shows a live site (a 3D viewer, 
 It is separate from the design-system popup (`design-systems/ds-engine.js`). It has its own script, its own links (`#live-<id>`), and its own styles (`#lv-popup`, `.lv-*`). Neither popup reacts to the other's links.
 
 ```
-live-engine.js     the popup: sheet, canvas, reload / full screen / open buttons, notes
+live-engine.js     the popup: sheet, canvas, reload and open buttons in the title bar, notes
 projects/pxl.js        PXL Agency 3D logo viewer
 projects/startrek.js   Star Trek asteroid game (fixed 1920×1080 stage)
 projects/momochan.js   Momochan sliced cat (3D sound piece)

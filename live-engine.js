@@ -70,8 +70,7 @@
     /* stage: fills the visible sheet; the toolbar sits above the canvas so the canvas never hides controls */
     '#lv-popup .lv-stage{height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--lv-bar-h));min-height:420px;display:flex;flex-direction:column;gap:12px;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}',
     '#lv-popup .lv-scroll.has-notes .lv-stage{height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--lv-bar-h) - 64px)}',
-    '#lv-popup .lv-tools{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}',
-    '#lv-popup .lv-tgroup{display:flex;align-items:center;gap:8px;min-width:0}',
+    '#lv-popup .lv-tgroup{display:flex;align-items:center;gap:8px;flex:none}',
     '#lv-popup .lv-ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none}',
     '#lv-popup .lv-ib:hover{background:var(--chip)}#lv-popup .lv-ib svg{width:18px;height:18px}',
     '#lv-popup .lv-ib[hidden]{display:none}',
@@ -161,16 +160,15 @@
     root.innerHTML =
       '<div class="lv-scrim" data-lv-close></div>' +
       '<div class="lv-sheet">' +
-        '<header class="lv-bar"><h2 id="lv-popup-title"></h2><button class="lv-x" type="button" data-lv-close aria-label="Close preview">' + ICON.x + '</button></header>' +
+        '<header class="lv-bar"><h2 id="lv-popup-title"></h2>' +
+          '<div class="lv-tgroup">' +
+            '<button class="lv-ib" type="button" data-lv-reload aria-label="Reload preview" title="Reload">' + ICON.reload + '</button>' +
+            '<a class="lv-open" target="_blank" rel="noopener"><span>Open site</span>' + ICON.out + '</a>' +
+            '<button class="lv-x" type="button" data-lv-close aria-label="Close preview">' + ICON.x + '</button>' +
+          '</div>' +
+        '</header>' +
         '<div class="lv-scroll">' +
           '<section class="lv-stage" aria-label="Live preview">' +
-            '<div class="lv-tools">' +
-              '<div class="lv-tgroup">' +
-                '<button class="lv-ib" type="button" data-lv-reload aria-label="Reload preview" title="Reload">' + ICON.reload + '</button>' +
-                '<button class="lv-ib" type="button" data-lv-full aria-label="View full screen" title="Full screen">' + ICON.full + '</button>' +
-                '<a class="lv-open" target="_blank" rel="noopener"><span>Open site</span>' + ICON.out + '</a>' +
-              '</div>' +
-            '</div>' +
             '<div class="lv-canvas"><div class="lv-frame"></div><div class="lv-load" aria-hidden="true"><span>Loading live preview</span></div></div>' +
           '</section>' +
           '<section class="lv-notes" hidden></section>' +
@@ -180,14 +178,9 @@
 
     root.querySelectorAll('[data-lv-close]').forEach(function (b) { b.addEventListener('click', close); });
     q('[data-lv-reload]').addEventListener('click', function () { var f = q('.lv-frame iframe'); if (f) mountFrame(f.getAttribute('src')); });
-    q('[data-lv-full]').addEventListener('click', toggleFull);
     if (window.ResizeObserver) new ResizeObserver(layout).observe(q('.lv-canvas'));
     else window.addEventListener('resize', layout);
     guardScroll(q('.lv-scroll'));
-    document.addEventListener('fullscreenchange', function () {
-      var on = document.fullscreenElement === q('.lv-stage');
-      q('[data-lv-full]').setAttribute('aria-label', on ? 'Exit full screen' : 'View full screen');
-    });
     return root;
   }
 
@@ -225,7 +218,7 @@
     if (!fixed) { frame.removeAttribute('style'); load.removeAttribute('style'); canvas.style.height = ''; sc.classList.remove('is-short'); return; }
     /* Narrow, tall screens: let the canvas shrink to the stage's height so the notes follow it. */
     var full = document.fullscreenElement === stage;
-    var room = sc.clientHeight - (sc.classList.contains('has-notes') ? 64 : 0) - q('.lv-tools').offsetHeight - 12 - 32;
+    var room = sc.clientHeight - (sc.classList.contains('has-notes') ? 64 : 0) - 32;
     var short = !full && canvas.clientWidth * fixed.height / fixed.width < room - 48;
     sc.classList.toggle('is-short', short);
     canvas.style.height = short ? Math.ceil(canvas.clientWidth * fixed.height / fixed.width) + 'px' : '';
@@ -283,13 +276,6 @@
       clip.appendChild(f); frame.appendChild(clip);
     } else frame.appendChild(f);
     layout();
-  }
-
-  function toggleFull() {
-    var stage = q('.lv-stage');
-    if (document.fullscreenElement) { document.exitFullscreen(); return; }
-    if (stage.requestFullscreen) stage.requestFullscreen().catch(function () {});
-    else { var f = q('.lv-frame iframe'); if (f) window.open(f.src, '_blank', 'noopener'); }
   }
 
   function notesHtml(C) {

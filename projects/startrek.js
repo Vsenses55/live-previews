@@ -13,7 +13,7 @@ LivePopup.register('startrek', {
   heading: 'Flying the shuttlecraft through an asteroid sector',
   intro: [
     'A playable cockpit HUD built in Three.js: velocity, heading, phasers, shields and a countdown clock sit over a live 3D asteroid field. Each round sends more debris and gets harder to clear.',
-    'Click the game to engage. WASD dodges, E and Q thrust and brake, Space fires, and Esc pauses. Press T for a time trial, and use the full-screen button for the best view.'
+    'Click the game to engage. WASD dodges, E and Q thrust and brake, Space fires, and Esc pauses. Press T for a time trial.'
   ],
   meta: [
     ['Client', 'Star Trek'],

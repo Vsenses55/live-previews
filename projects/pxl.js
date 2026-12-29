@@ -13,7 +13,7 @@ LivePopup.register('pxl', {
   heading: 'Bringing the PXL mark into 3D',
   intro: [
     'The PXL logo started as a Blender asset. I cleaned up the model and rebuilt it as an interactive web viewer, so the mark can be turned, zoomed and lit in the browser instead of shown as a still render.',
-    'Drag to orbit the logo and scroll to zoom. Use the full-screen button, or open the viewer in its own tab.'
+    'Drag to orbit the logo and scroll to zoom, or open the viewer in its own tab.'
   ],
   meta: [
     ['Client', 'PXL Agency'],

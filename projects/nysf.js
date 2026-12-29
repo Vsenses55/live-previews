@@ -10,7 +10,7 @@ LivePopup.register('nysf', {
   openLabel: 'Open prototype',
 
   accent: '#098944',      /* NYSF primary green, used for the focus ring */
-  stage: '#0A0F12',       /* the app's darkest neutral; fills the screen in full-screen view */
+  stage: '#0A0F12',       /* the app's darkest neutral, shows while it loads */
   phone: {
     width: 430, height: 932, screen: '#19262D',
     /* At 600px+ wide and 500px+ tall the app draws its own 430px device (hidden scrollbar),

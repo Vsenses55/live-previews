@@ -15,7 +15,7 @@ LivePopup.register('nysfgates', {
   heading: 'The Fair’s front gates, in storybook 3D',
   intro: [
     'An interactive storybook 3D model of the New York State Fair front gates, built in Three.js. Switch between overview, front, back and ground views, change the backdrop, light it for night, or let it spin on its own.',
-    'Drag to orbit the gates and scroll to zoom. Use the full-screen button for the best view.'
+    'Drag to orbit the gates and scroll to zoom.'
   ],
   meta: [
     ['Client', 'New York State Fair'],

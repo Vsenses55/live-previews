@@ -9,7 +9,7 @@ LivePopup.register('santamonica', {
   openLabel: 'Open prototype',
 
   accent: '#005EB8',      /* Big Blue Bus interactive primary, used for the focus ring */
-  stage: '#0B0F12',       /* the prototype's own desktop backdrop; fills the screen in full-screen view */
+  stage: '#0B0F12',       /* the prototype's own desktop backdrop, shows while it loads */
   phone: { width: 390, height: 844, screen: '#FFFFFF' },
 
   eyebrow: 'Mobile prototype',
