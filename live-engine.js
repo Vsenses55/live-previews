@@ -69,7 +69,6 @@
     '#lv-popup .lv-scroll{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain}',
     /* stage: fills the visible sheet; the toolbar sits above the canvas so the canvas never hides controls */
     '#lv-popup .lv-stage{height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--lv-bar-h));min-height:420px;display:flex;flex-direction:column;gap:12px;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}',
-    '#lv-popup .lv-scroll.has-notes .lv-stage{height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--lv-bar-h) - 64px)}',
     '#lv-popup .lv-tgroup{display:flex;align-items:center;gap:8px;flex:none}',
     '#lv-popup .lv-ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;flex:none}',
     '#lv-popup .lv-ib:hover{background:var(--chip)}#lv-popup .lv-ib svg{width:18px;height:18px}',
@@ -218,7 +217,7 @@
     if (!fixed) { frame.removeAttribute('style'); load.removeAttribute('style'); canvas.style.height = ''; sc.classList.remove('is-short'); return; }
     /* Narrow, tall screens: let the canvas shrink to the stage's height so the notes follow it. */
     var full = document.fullscreenElement === stage;
-    var room = sc.clientHeight - (sc.classList.contains('has-notes') ? 64 : 0) - 32;
+    var room = sc.clientHeight - 32;
     var short = !full && canvas.clientWidth * fixed.height / fixed.width < room - 48;
     sc.classList.toggle('is-short', short);
     canvas.style.height = short ? Math.ceil(canvas.clientWidth * fixed.height / fixed.width) + 'px' : '';
