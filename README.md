@@ -23,7 +23,7 @@ projects/nysfgates.js  NYSF Gates storybook 3D model
 projects/wowbottles.js WOW Skin Science bottle reveal concept
 projects/finadyne.js   Finadyne logo animation (SVG + GSAP)
 projects/lakings.js    LA Kings Insider responsive website
-projects/pxllogo.js    PXL animated logo
+projects/pxllogo.js    PXL Brand Book: animated logo + interactive brand guidelines (link #live-pxllogo)
 index.html         test page listing every project
 ```
 
