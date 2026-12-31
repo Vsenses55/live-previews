@@ -24,6 +24,7 @@ projects/wowbottles.js WOW Skin Science bottle reveal concept
 projects/finadyne.js   Finadyne logo animation (SVG + GSAP)
 projects/lakings.js    LA Kings Insider responsive website
 projects/pxllogo.js    PXL Brand Book: animated logo + interactive brand guidelines (link #live-pxllogo)
+projects/evergreen.js  Evergreen Action one-page website concept
 index.html         test page listing every project
 ```
 
