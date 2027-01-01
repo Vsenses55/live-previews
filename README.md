@@ -25,6 +25,7 @@ projects/finadyne.js   Finadyne logo animation (SVG + GSAP)
 projects/lakings.js    LA Kings Insider responsive website
 projects/pxllogo.js    PXL Brand Book: animated logo + interactive brand guidelines (link #live-pxllogo)
 projects/evergreen.js  Evergreen Action one-page website concept
+projects/lynwood.js    City of Lynwood newsletter carousel
 index.html         test page listing every project
 ```
 
